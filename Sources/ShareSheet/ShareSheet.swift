@@ -9,13 +9,14 @@ import SwiftUI
 
 public extension View {
     func shareSheet(items: [Any], isPresented: Binding<Bool>, excludedActivityTypes: [UIActivity.ActivityType]? ) -> some View {
-        self.modifier(ShareSheetModifer(isPresented: isPresented, items: items))
+        self.modifier(ShareSheetModifer(isPresented: isPresented, items: items, excludedActivityTypes: excludedActivityTypes))
     }
 }
 
 public struct ShareSheetModifer: ViewModifier {
     @Binding public var isPresented: Bool
     @State public var items: [Any] = []
+    var excludedActivityTypes: [UIActivity.ActivityType]? = nil
 
     public func body(content: Content) -> some View {
         content
@@ -28,7 +29,7 @@ public struct ShareSheetModifer: ViewModifier {
                 }
             }
             .sheet(isPresented: $isPresented) {
-                ActivityViewController(activityItems: $items)
+                ActivityViewController(activityItems: $items, excludedActivityTypes: excludedActivityTypes)
             }
     }
 }
